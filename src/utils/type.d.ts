@@ -1,9 +1,17 @@
 export interface WeatherInfo {
-    country: string;
-    city: string;
-    temp: number;
-    pressure: number;
-    sunset: number;
-    main: string;
-    icon: string;
+    sys: {
+        country: string;
+        sunset: number;
+    };
+    name: {
+        city: string;
+    };
+    main: {
+        temp: number;
+        pressure: number;
+    };
+    weather: [{
+        main: string;
+        icon: string;
+    }]
 }
