@@ -1,11 +1,19 @@
-export interface WeatherInfo {
+export interface weatherInfo {
+    country: string;
+    city: string;
+    temp: number;
+    pressure: number;
+    sunset: number;
+    nameWeather: string;
+    icon: string;
+}
+
+export interface WeatherInfoResponse {
     sys: {
         country: string;
         sunset: number;
     };
-    name: {
-        city: string;
-    };
+    name: string;
     main: {
         temp: number;
         pressure: number;

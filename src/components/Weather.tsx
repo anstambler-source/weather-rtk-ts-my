@@ -1,27 +1,38 @@
 import {icon_url} from "../utils/constans.ts";
 import {useAppSelector} from "../app/hooks.ts";
+import {useGetWeatherByCityQuery} from "../features/api/weatherAction.ts";
 
 const Weather = () => {
-    const message = useAppSelector(state => state.message);
-    const weather = useAppSelector(state => state.weather);
+    const city = useAppSelector(state => state.city);
+    const {data: weather, error, isLoading} = useGetWeatherByCityQuery(city);
 
-    if (message) {
-        return (
-            <div className={'error'}>{message}</div>
-        )
+    if (!city) {
+        return <div className={'infoWeath'}>Enter city name</div>
     }
+
+    if (error) {
+        return <div className={'error'}>Enter correct city name</div>
+    }
+
+    if (isLoading) {
+        return <div className={'infoWeath'}>Loading...</div>
+    }
+
     return (
         <div className={'infoWeath d-flex justify-content-between'}>
+            {!!weather &&
+            <>
             <div>
-                <p>Location: {weather.sys.country} {weather.name.city}</p>
-                <p>Temp: {weather.main.temp}</p>
-                <p>Pressure: {weather.main.pressure}</p>
-                <p>Sunset: {new Date(weather.sys.sunset * 1000).toLocaleTimeString()}</p>
+                <p>Location: {weather.country} {weather.city}</p>
+                <p>Temp: {weather.temp}</p>
+                <p>Pressure: {weather.pressure}</p>
+                <p>Sunset: {new Date(weather.sunset).toLocaleTimeString()}</p>
             </div>
             <div>
-                <img src={`${icon_url}/${weather.weather[0].icon}@2x.png`} alt={weather.weather[0].main} />
-                <p className={'text-center fst-italic fs-5'}>{weather.weather[0].main}</p>
+                <img src={`${icon_url}/${weather.icon}@2x.png`} alt={weather.nameWeather} />
+                <p className={'text-center fst-italic fs-5'}>{weather.nameWeather}</p>
             </div>
+            </>}
         </div>
     )
 }
